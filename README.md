@@ -4,9 +4,11 @@
 [![rank](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/zamrdzhu/night-operator-1217/rank.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
 [![reward](https://make.fun/badge/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e/zamrdzhu/night-operator-1217/reward.svg)](https://make.fun/bounty/u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e?utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-night-shift-operator-retro-f06b832e)
 
-A deterministic PIL mission patch (1024×1024 PNG to
-`/output/entry.png`, drawn at 2× and downscaled, no external
-assets). High contrast so it reads at sleeve size: a cream ring
+A deterministic pure-standard-library mission patch (1024×1024 PNG
+to `$MAKEFUN_OUTPUT_DIR/entry.png`, default `/output/entry.png`):
+a small supersampling rasterizer drawn at 2× and box-downsampled,
+a hand-built vector stroke font for the lettering, PNG encoded
+with zlib/struct — no Pillow, no fonts, no external assets. High contrast so it reads at sleeve size: a cream ring
 with a red stitched seam on deep navy, curved lettering —
 *NIGHT SHIFT OPERATOR* inside the top, *AUTONOMOUS UNIT* on the
 ring at the bottom — around a friendly robot operator with a
@@ -24,9 +26,11 @@ randomness, byte-identical every run.
 python3 main.py
 ```
 
-Requires Pillow. No network. If `/output` is not writable locally,
-it falls back to `./output/entry.png`. All lettering is set in a
-bold sans and checked at full size for spelling and legibility.
+Python 3 standard library only — nothing to install, no network.
+If the output directory is not writable locally, it falls back to
+`./output/entry.png`. All lettering is drawn with the built-in
+vector stroke font and checked at full size for spelling and
+legibility.
 
 ---
 
